@@ -546,15 +546,15 @@
     
 
     /* ========== 侧边栏 ========== */
-    /* 2026 年度自然照片集：侧栏入口以第 9 张照片为背景，左侧渐变保证文字清晰。 */
+    /* 2026 年度自然照片集：侧栏入口以第 8 张照片为背景，左侧渐变保证文字清晰。 */
     .photo-entry {
-        background: linear-gradient(90deg, #061c2a 46%, #061c2ab3 60%, transparent 95%),
-                    url("2026bestpic/C_ENTER_9.jpg") right 41% / 54% auto no-repeat, #061c2a;
+        background: linear-gradient(90deg, #061c2af5 12%, #061c2abf 47%, transparent 67%),
+                    url("2026bestpic/C_ENTER_8.jpg") center / cover no-repeat, #061c2a;
         border: 0; border-radius: var(--radius); box-shadow: var(--shadow);
         color: white; cursor: pointer; text-align: left; margin-bottom: 20px;
         padding: 20px; font: inherit;
     }
-    .photo-entry strong { display: block; width: 63%; font-size: 18px; line-height: 1.25; }
+    .photo-entry strong { display: block; width: 56%; font-size: 18px; line-height: 1.25; }
     .photo-entry small { display: block; color: #ffdd90; letter-spacing: .12em; margin-bottom: 8px; font: bold 11px sans-serif; }
     .photo-entry span { display: block; margin-top: 14px; font-size: 13px; }
     .photo-entry:hover span { text-decoration: underline; }
@@ -571,6 +571,12 @@
     }
     #natureGallery h2 { font-size: clamp(15px, 2vw, 20px); }
     #natureGallery img { display: block; width: 100%; height: min(61dvh, 610px); object-fit: contain; background: #09151e; }
+    /* 年度最佳标识放在图注上方，避免遮挡照片。 */
+    .nature-award:not(:empty) {
+        display: block; width: fit-content; margin: 0 auto 6px;
+        padding: 4px 12px; border-radius: 16px; background: #fff1cd;
+        color: #724800; font-size: 13px; font-weight: 700;
+    }
     #natureGallery figcaption { padding: 14px 20px 0; text-align: center; line-height: 1.5; }
     #natureGallery button { min-height: 42px; padding: 0 14px; }
 
@@ -1047,7 +1053,7 @@
     </header>
     <figure aria-live="polite">
         <img alt="">
-        <figcaption></figcaption>
+        <figcaption><strong class="nature-award"></strong><span></span></figcaption>
     </figure>
     <nav aria-label="Photo navigation">
         <button class="btn btn-primary">← Previous</button>
@@ -1065,26 +1071,32 @@
         'A white bird skims the pond, one wing raised above a carpet of floating plants.',
         'A thin line of white foam marks the meeting of blue water and dark pebbles.',
         'A small bird nearly disappears among the golden needles of a sunlit branch.',
-        'A butterfly with dark veins on its pale wings hangs beneath a cluster of white blossoms.',
-        'Trees line a narrow courtyard between apartment blocks beneath a gray sky.',
-        'A single golden crown stands out against green treetops and rows of city buildings.',
-        'A white egret wades among broken stems in amber water.',
-        'A lakeside grove and a red building (Library Building) cast long reflections across the rippled water. (Chongqing University Scenery)',
-        'A brown bird perches above clusters of red berries, its dark tail pointing down the branch.'
+        'A white egret wades through amber water among the broken stems of aquatic plants.',
+        'At Chongqing University, the red library building and a row of trees cast long reflections across the lake.',
+        'A white swan leaves a bright wake across the dark green water.',
+        'Between two brown ducks, a third tips headfirst beneath the ripples, leaving its tail in the air.',
+        'Low sunlight traces the ears of two dogs peering through tall golden grass.',
+        'A small brown bird perches above a spray of red berries, its dark tail angled along the branch.'
     ];
     const gallery = document.getElementById('natureGallery');
+    // 按文件编号标注横幅和竖幅年度最佳，第 8 张兼作封面。
+    const natureAwards = {
+        8: '2026 Photo of the Year · Landscape Format',
+        9: '2026 Photo of the Year · Portrait Format'
+    };
     let photoIndex = 0;
     // 首尾循环切换，数组下标从 0 开始，照片文件编号从 1 开始。
     function showNaturePhoto(index) {
         const count = natureCaptions.length;
         photoIndex = (index + count) % count;
         gallery.querySelector('img').src = '2026bestpic/C_ENTER_' + (photoIndex + 1) + '.jpg';
-        gallery.querySelector('figcaption').textContent = natureCaptions[photoIndex];
+        gallery.querySelector('.nature-award').textContent = natureAwards[photoIndex + 1] || '';
+        gallery.querySelector('figcaption span').textContent = natureCaptions[photoIndex];
         gallery.querySelector('nav span').textContent = (photoIndex + 1) + ' / ' + count;
     }
-    // 每次打开从第一张开始，支持按钮和键盘方向键翻页。
+    // 每次打开从封面开始，支持按钮和键盘方向键翻页。
     document.getElementById('openNature').onclick = () => {
-        showNaturePhoto(0);
+        showNaturePhoto(7);
         gallery.showModal();
     };
     gallery.querySelector('header button').onclick = () => gallery.close();
